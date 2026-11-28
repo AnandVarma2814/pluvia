@@ -2,8 +2,9 @@
 
     python3 tools/make_brand.py <fonts dir>     # pluviaCode/pluvia/assets/fonts (Montserrat, Cormorant Garamond; OFL)
 
+The icon is the natural night window from tools/logo_natural.py (logo-options/natural-800.png; run that first).
 logo.png (120, Google OAuth consent screen), logo-480.png (site), logo-800.png (YouTube profile picture),
-logo-mark.png (transparent drop, YouTube watermark 150), banner.png (2560x1440 YouTube channel art).
+logo-mark.png (150, YouTube video watermark), banner.png (2560x1440 YouTube channel art).
 """
 
 import math
@@ -93,28 +94,32 @@ def banner(fonts):
     rain = rain.filter(ImageFilter.GaussianBlur(1.2))
     img.alpha_composite(Image.merge("RGBA", [Image.new("L", (w, h), 190), Image.new("L", (w, h), 210), Image.new("L", (w, h), 255), rain]))
     # Everything that matters inside YouTube's safe area (1546x423, centered).
-    logo = mark(300, background=False)
+    icon = Image.open(os.path.join(OUT, "logo-options", "natural-800.png")).convert("RGBA").resize((300, 300), Image.LANCZOS)
+    rounded = Image.new("L", (300, 300), 0)
+    ImageDraw.Draw(rounded).rounded_rectangle([0, 0, 299, 299], 54, fill=255)
+    logo = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+    logo.paste(icon, (0, 0), rounded)
     title = font(fonts, "CormorantGaramond.ttf", 200, 600)
     tag = font(fonts, "Montserrat.ttf", 54, 500)
     draw = ImageDraw.Draw(img)
     tw = draw.textlength("Pluvia", font=title)
-    gap = -40  # the mark has transparent margins
+    gap = 56
     total = 300 + gap + tw
     x0 = (w - total) / 2
     img.alpha_composite(logo, (int(x0), int(h / 2 - 190)))
     draw.text((x0 + 300 + gap, h / 2 - 175), "Pluvia", font=title, fill=(236, 241, 252))
     line = "Rain for sleep, study & calm"
-    draw.text(((w - draw.textlength(line, font=tag)) / 2, h / 2 + 110), line, font=tag, fill=(150, 190, 255))
+    draw.text(((w - draw.textlength(line, font=tag)) / 2, h / 2 + 140), line, font=tag, fill=(150, 190, 255))
     return img.convert("RGB")
 
 
 def main():
     fonts = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "..", "pluviaCode", "pluvia", "assets", "fonts")
-    big = mark(800)
-    big.convert("RGB").save(os.path.join(OUT, "logo-800.png"))
-    big.resize((480, 480), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, "logo-480.png"))
-    big.resize((120, 120), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, "logo.png"))
-    mark(150, background=False).save(os.path.join(OUT, "logo-mark.png"))
+    big = Image.open(os.path.join(OUT, "logo-options", "natural-800.png")).convert("RGB")
+    big.save(os.path.join(OUT, "logo-800.png"))
+    big.resize((480, 480), Image.LANCZOS).save(os.path.join(OUT, "logo-480.png"))
+    big.resize((120, 120), Image.LANCZOS).save(os.path.join(OUT, "logo.png"))
+    big.resize((150, 150), Image.LANCZOS).save(os.path.join(OUT, "logo-mark.png"))
     banner(fonts).save(os.path.join(OUT, "banner.png"), optimize=True)
     print("wrote logo.png logo-480.png logo-800.png logo-mark.png banner.png")
 
