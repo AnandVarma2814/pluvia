@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy</title><meta name="description" content="Pluvia: long rain and sleep soundscapes on YouTube, synthesized from scratch."><link rel="icon" href="logo.png"><style>
+:root{color-scheme:dark;--bg:#070a12;--fg:#e8ecf6;--muted:#9aa3b8;--line:#1e2638;--accent:#8fb8ff}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:32px;line-height:1.15;margin:0}
+h2{font-size:20px;margin:32px 0 8px}
+p,li{color:var(--fg)} .muted{color:var(--muted)}
+a{color:var(--accent)} nav{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:20px;flex-wrap:wrap}
+</style></head>
+<body><main><header><img src="logo-480.png" alt="Pluvia logo"><h1>Privacy policy</h1></header>
+<p class="muted">Last updated: November 28, 2026</p>
+<p>Pluvia ("we", "the app") synthesizes rain and sleep soundscapes and uploads them as videos to our own YouTube channel. We use the views and analytics of our videos to choose which soundscapes to make next. The app is used only for our own channel; it has no other users.</p>
+<h2>Data the app accesses</h2>
+<ul>
+<li><b>Google account authorization:</b> an OAuth refresh token for our own YouTube channel, granted on Google's consent screen.</li>
+<li><b>YouTube data:</b> the channel's own videos and their status through the YouTube Data API (to upload, set thumbnails and keep a scheduled video private), and the channel's own analytics (views, watch time, average view duration, subscribers gained) through the YouTube Analytics API.</li>
+</ul>
+<p>The app does not collect personal information about viewers, commenters or anyone else, does not use cookies, and this website has no tracking or analytics.</p>
+<h2>How it is used</h2>
+<p>Only to upload and schedule our videos and to see how they perform, so we can decide what to make next.</p>
+<h2>Storage and security</h2>
+<p>The OAuth token is stored encrypted in AWS Systems Manager Parameter Store, and video metrics are stored in our private AWS account (Amazon DynamoDB and S3, region us-east-1). Only we can access it.</p>
+<h2>Sharing</h2>
+<p>Google user data is never sold, shared with third parties or used for advertising. The app's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>Retention and deletion</h2>
+<p>Metrics are kept while the channel runs. Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>; the stored token then stops working and is deleted.</p>
+<h2>Google and YouTube</h2>
+<p>The app uses YouTube API Services. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+<h2>Contact</h2>
+<p>To ask about this policy, <a href="https://github.com/AnandVarma2814/pluvia/issues">open an issue on this site's GitHub repository</a>.</p>
+<nav><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="https://www.youtube.com/@Pluvia">YouTube</a></nav></main></body></html>
